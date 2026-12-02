@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Expense Tracker</title>
+<style>
+:root{--bg:#f5f7f8;--panel:#fff;--ink:#17252b;--muted:#718087;--line:#e7ecee;--teal:#147d75;--teal2:#e6f4f1;--amber:#d88a25;--red:#c84c4c;--nav:#132d32;--shadow:0 8px 26px rgba(23,45,50,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:228px;background:var(--nav);color:#eaf3f2;padding:26px 16px;display:flex;flex-direction:column;gap:26px}.brand{font-weight:800;font-size:18px;letter-spacing:-.4px;padding:0 10px}.brand small{display:block;color:#8fb4af;font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;margin-top:4px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#b8ccca;text-align:left;padding:11px 12px;border-radius:10px}.nav button.active,.nav button:hover{background:#23464a;color:white}.side-note{margin-top:auto;color:#88a7a4;font-size:11px;padding:10px}.main{flex:1;min-width:0;padding:30px clamp(18px,4vw,52px);max-width:1500px;margin:auto;width:100%}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.h1{font-size:27px;font-weight:800;letter-spacing:-.8px;margin:3px 0}.sub{color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:650}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn.danger{color:var(--red)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:12px;color:var(--muted);font-weight:650}.stat-value{font-size:25px;font-weight:800;letter-spacing:-.7px;margin:8px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.good{color:var(--teal)}.warn{color:var(--amber)}.bad{color:var(--red)}.two{grid-template-columns:1.15fr .85fr}.section-title{font-size:15px;font-weight:800;margin:0 0 15px}.progress{height:9px;border-radius:99px;background:#edf1f1;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--teal);border-radius:99px}.rowline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border:0}.muted{color:var(--muted)}.barrow{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.bar{height:9px;background:#eef2f2;border-radius:99px;overflow:hidden}.bar span{height:100%;display:block;background:#64a99f;border-radius:99px}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:650px}.table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.7px;padding:11px 10px;border-bottom:1px solid var(--line)}.table td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}.table tr:last-child td{border-bottom:0}.right{text-align:right}.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#f0f4f4;font-size:11px;font-weight:700}.pill.necessary{background:#e6f4f1;color:#18776d}.pill.mid{background:#fff4df;color:#9c681a}.pill.indulgence{background:#fcebea;color:#ae4848}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:10px 11px;border:1px solid #dce4e5;border-radius:9px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #147d7518}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#10262988;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{width:min(560px,100%);background:white;border-radius:17px;padding:23px;box-shadow:0 20px 70px #0003}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.close{border:0;background:#f0f3f3;border-radius:8px;width:31px;height:31px}.empty{text-align:center;padding:34px 15px;color:var(--muted)}.filterbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.filterbar input,.filterbar select{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}.hidden{display:none!important}.note{background:#f1f7f6;border:1px solid #dceeea;padding:12px 14px;border-radius:10px;color:#45615e;font-size:12px;margin-bottom:15px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.sidebar{width:190px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:13px 14px;gap:10px}.brand{padding:0 4px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 11px}.side-note{display:none}.main{padding:22px 14px}.top{align-items:flex-start;flex-direction:column}.h1{font-size:24px}.stats{gap:10px}.card{padding:14px}.stat-value{font-size:21px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+
+/* Mobile-first refinements */
+@media(max-width:650px){
+ body{padding-bottom:78px}.app{display:block}.sidebar{position:fixed;z-index:4;bottom:0;left:0;right:0;width:100%;height:66px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));display:block;background:#132d32;box-shadow:0 -5px 24px #132d3222}
+ .brand,.side-note{display:none}.nav{height:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;align-items:center}
+ .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 1px;margin:0;font-size:10px;line-height:1.1;border-radius:8px;white-space:nowrap}
+ .main{padding:18px 13px 28px}.top{gap:12px;margin-bottom:18px}.top .actions{width:100%}.top .actions .btn{flex:1}
+ .h1{font-size:24px}.sub{font-size:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{border-radius:13px;padding:13px}.stat-value{font-size:20px}.stat-label{font-size:10px}.stat-foot{font-size:10px}
+ .two{grid-template-columns:1fr;gap:11px}.barrow{grid-template-columns:70px 1fr 66px;gap:7px;font-size:10px}.section-title{font-size:14px}
+ .filterbar>*{flex:1;min-width:calc(50% - 6px)}.filterbar input:first-child{min-width:100%}.table{min-width:590px}
+ .modal{align-items:flex-end;padding:0}.dialog{width:100%;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 17px calc(20px + env(safe-area-inset-bottom))}
+ .formgrid{grid-template-columns:1fr 1fr;gap:11px}.formgrid .full{grid-column:1/-1}.field input,.field select{font-size:16px;padding:12px 10px}
+ #quickAdd{position:fixed;right:16px;bottom:84px;z-index:3;width:58px;height:58px;border-radius:50%;font-size:0;padding:0;box-shadow:0 7px 22px #147d7540}
+ #quickAdd:after{content:'+';font-size:29px;line-height:1}
+}
+@media(min-width:651px){#quickAdd{min-width:150px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">pocket<span style="color:#72c2b4">.</span>ledger<small>Personal expense tracker</small></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview">◫ &nbsp; Overview</button>
+    <button data-page="transactions">↕ &nbsp; Transactions</button>
+    <button data-page="accounts">▣ &nbsp; Accounts</button>
+    <button data-page="other">＋ &nbsp; Other spends</button>
+    <button data-page="recurring">⟳ &nbsp; Recurring</button>
+    <button data-page="settings">⚙ &nbsp; Settings</button>
+  </nav>
+  <div class="side-note">Your money, clearly accounted for.<br>Data is saved in this browser.</div>
+</aside>
+<main class="main">
+  <div class="top"><div><div class="eyebrow" id="eyebrow">December 2026</div><div class="h1" id="pageTitle">Overview</div><div class="sub" id="pageSub">A clear picture of your month.</div></div><div class="actions"><button class="btn" id="exportBtn">Export backup</button><button class="btn primary" id="quickAdd">＋ Quick add</button></div></div>
+  <section id="overviewPage">
+    <div class="grid stats" id="stats"></div>
+    <div class="grid two">
+      <div class="card"><h3 class="section-title">Daily spending</h3><div class="sub" id="dailyCaption"></div><div id="dailyBars"></div></div>
+      <div class="card"><h3 class="section-title">Where your money went</h3><div id="categoryBreakdown"></div><div class="rowline" style="margin-top:8px"><span class="muted">Total counted spend</span><b id="categoryTotal"></b></div></div>
+      <div class="card"><h3 class="section-title">Account balances</h3><div id="accountSummary"></div></div>
+      <div class="card"><h3 class="section-title">Month at a glance</h3><div id="monthSummary"></div></div>
+    </div>
+  </section>
+  <section id="transactionsPage" class="hidden">
+    <div class="card"><div class="filterbar"><input id="txnSearch" placeholder="Search narration or account"><select id="txnCategory"><option value="">All categories</option><option>Necessary</option><option>Mid</option><option>Indulgence</option><option>Transfer</option></select><input type="month" id="txnMonth"></div><div class="tablewrap"><table class="table"><thead><tr><th>Date</th><th>Narration</th><th>Paid from</th><th>Category</th><th class="right">Amount</th><th></th></tr></thead><tbody id="txnRows"></tbody></table></div><div id="txnEmpty" class="empty hidden">No transactions yet. Add your first expense.</div></div>
+  </section>
+  <section id="accountsPage" class="hidden"><div class="note">Account balances are calculated from opening balances and transactions. Transfers should be entered as two rows: a positive amount from the sending account and a negative amount to the receiving account, both marked Transfer.</div><div class="card"><h3 class="section-title">Your accounts</h3><div class="tablewrap"><table class="table"><thead><tr><th>Account</th><th>Paid-from label</th><th class="right">Opening balance</th><th class="right">Spent</th><th class="right">Current balance</th><th>Count in total</th><th></th></tr></thead><tbody id="accountRows"></tbody></table></div></div></section>
+  <section id="otherPage" class="hidden"><div class="note">Other spends are recorded separately and intentionally excluded from account balances and the main dashboard totals, matching your spreadsheet.</div><div class="card"><div class="actions" style="justify-content:space-between;margin-bottom:12px"><h3 class="section-title" style="margin:0">Other spends</h3><button class="btn primary" id="addOther">＋ Add other spend</button></div><div class="tablewrap"><table class="table"><thead><tr><th>Date</th><th>Narration</th><th>Paid from</th><th class="right">Amount</th><th></th></tr></thead><tbody id="otherRows"></tbody></table></div><div id="otherEmpty" class="empty hidden">No other spends recorded.</div></div></section>
+  <section id="recurringPage" class="hidden"><div class="note">Set up regular bills or repeat expenses once. Due entries are added automatically when you open the app. You can pause or delete a rule at any time.</div><div class="card"><div class="actions" style="justify-content:space-between;margin-bottom:12px"><h3 class="section-title" style="margin:0">Recurring transactions</h3><button class="btn primary" id="addRecurring">＋ New recurring</button></div><div class="tablewrap"><table class="table"><thead><tr><th>Expense</th><th>Frequency</th><th>Next date</th><th class="right">Amount</th><th>Status</th><th></th></tr></thead><tbody id="recurringRows"></tbody></table></div><div id="recurringEmpty" class="empty hidden">No recurring transactions yet.</div></div></section>
+  <section id="settingsPage" class="hidden"><div class="card"><h3 class="section-title">Month and spending target</h3><div class="formgrid"><div class="field"><label>Month</label><input type="month" id="settingMonth"></div><div class="field"><label>Daily spend target (₹)</label><input type="number" min="0" id="settingTarget"></div></div><div style="margin-top:16px"><button class="btn primary" id="saveSettings">Save settings</button></div></div><div class="card" style="margin-top:16px"><h3 class="section-title">Data and backup</h3><p class="sub">Your entries are stored locally in this browser. Export a backup regularly, or import a previously exported backup on this device.</p><div class="actions"><button class="btn" id="exportBtn2">Export JSON backup</button><label class="btn" for="importFile">Import backup</label><input class="hidden" type="file" id="importFile" accept="application/json"></div><p class="sub" style="margin-top:15px;font-size:12px">This first version does not sync between devices. Clearing browser data may remove locally stored entries unless you have a backup.</p></div><div class="card" style="margin-top:16px"><h3 class="section-title">Reset application</h3><p class="sub">This removes all locally saved transactions, other spends and account changes.</p><button class="btn danger" id="resetBtn">Reset all data</button></div></section>
+</main></div>
+<div class="modal" id="txnModal"><div class="dialog"><div class="dialoghead"><div><div class="eyebrow">New entry</div><h2 style="margin:3px 0 0;font-size:20px" id="modalTitle">Add transaction</h2></div><button class="close" data-close>✕</button></div><form id="txnForm"><div class="formgrid">
+<div class="field"><label>Date</label><input required type="date" id="fDate"></div>
+<div class="field"><label>Amount (₹)</label><input required type="number" step=".01" id="fAmount" placeholder="0.00"></div>
+<div class="field full"><label>Narration</label><input required id="fNarration" placeholder="What was this for?"><span class="sub" style="font-size:11px">Category suggestions learn from your previous entries. You can change them.</span></div>
+<div class="field"><label>Paid from</label><select required id="fAccount"></select></div>
+<div class="field"><label>Category</label><select id="fCategory"><option>Necessary</option><option>Mid</option><option>Indulgence</option><option>Transfer</option></select></div>
+</div><div class="actions" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary" type="submit">Save transaction</button></div></form></div></div>
+<div class="modal" id="otherModal"><div class="dialog"><div class="dialoghead"><div><div class="eyebrow">Separate record</div><h2 style="margin:3px 0 0;font-size:20px">Add other spend</h2></div><button class="close" data-close>✕</button></div><form id="otherForm"><div class="formgrid"><div class="field"><label>Date</label><input required type="date" id="oDate"></div><div class="field"><label>Amount (₹)</label><input required type="number" step=".01" id="oAmount"></div><div class="field full"><label>Narration</label><input required id="oNarration"></div><div class="field full"><label>Paid from</label><select id="oAccount"></select></div></div><div class="actions" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save other spend</button></div></form></div></div>
+<div class="modal" id="recurringModal"><div class="dialog"><div class="dialoghead"><div><div class="eyebrow">Automate a regular expense</div><h2 style="margin:3px 0 0;font-size:20px">New recurring transaction</h2></div><button class="close" data-close>✕</button></div><form id="recurringForm"><div class="formgrid">
+<div class="field full"><label>What is it for?</label><input required id="rNarration" placeholder="e.g. Internet bill"></div>
+<div class="field"><label>Amount (₹)</label><input required type="number" min="0.01" step=".01" id="rAmount"></div>
+<div class="field"><label>Paid from</label><select id="rAccount"></select></div>
+<div class="field"><label>Category</label><select id="rCategory"><option>Necessary</option><option>Mid</option><option>Indulgence</option></select></div>
+<div class="field"><label>Frequency</label><select id="rFrequency"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="yearly">Yearly</option></select></div>
+<div class="field"><label>First / next date</label><input required type="date" id="rNextDate"></div>
+<div class="field"><label>Stop after (optional)</label><input type="date" id="rEndDate"></div>
+</div><p class="sub" style="font-size:12px;margin-top:12px">The app records the transaction on its due date when you open it. It does not initiate a bank payment.</p><div class="actions" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save recurring rule</button></div></form></div></div>
+<div class="modal" id="accountModal"><div class="dialog"><div class="dialoghead"><h2 style="margin:0;font-size:20px">Edit account</h2><button class="close" data-close>✕</button></div><form id="accountForm"><input type="hidden" id="aIndex"><div class="formgrid"><div class="field"><label>Account name</label><input id="aName" required></div><div class="field"><label>Paid-from label</label><input id="aLabel" required></div><div class="field"><label>Opening balance (₹)</label><input id="aOpening" type="number" step=".01" required></div><div class="field"><label>Count in total?</label><select id="aCount"><option value="true">Yes</option><option value="false">No</option></select></div></div><div class="actions" style="justify-content:flex-end;margin-top:20px"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Save account</button></div></form></div></div>
+<script>
+const KEY='pocketLedger_v1';
+const defaults={
+ month:'2026-12',target:2000,
+ accounts:[
+  {name:'Pluxee Gift',label:'Gift',opening:3823,count:true},
+  {name:'Pluxee Fuel',label:'Fuel',opening:10382,count:false},
+  {name:'Pluxee Meal',label:'Pluxee',opening:14239,count:true},
+  {name:'E9861',label:'E9861',opening:60000,count:true},
+  {name:'E3070',label:'Upi Lite',opening:0,count:true},
+  {name:'Cash',label:'Cash',opening:3000,count:true},
+  {name:'Other',label:'Other',opening:0,count:true},
+  {name:'Credit',label:'Credit',opening:0,count:true}
+ ],transactions:[],other:[],recurring:[]
+};
+let data=load(),editingTxn=null;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));return v?{...structuredClone(defaults),...v,recurring:v.recurring||[]}:structuredClone(defaults)}catch(e){return structuredClone(defaults)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function money(n){return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0)}
+function dateStr(s){if(!s)return '';return new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}
+function monthDates(){let [y,m]=data.month.split('-').map(Number);return {start:new Date(y,m-1,1),days:new Date(y,m,0).getDate(),today:new Date()}}
+function inMonth(t){return t.date&&t.date.slice(0,7)===data.month}
+function txns(){return data.transactions.filter(inMonth)}
+function totalSpend(){return txns().filter(t=>t.category!=='Transfer').reduce((s,t)=>s+Number(t.amount),0)}
+function categoryTotal(c){return txns().filter(t=>t.category===c).reduce((s,t)=>s+Number(t.amount),0)}
+function accountSpend(a){return txns().filter(t=>t.account===a.label&&t.category!=='Transfer').reduce((s,t)=>s+Number(t.amount),0)}
+function accountBalance(a){return Number(a.opening)-txns().filter(t=>t.account===a.label).reduce((s,t)=>s+Number(t.amount),0)}
+function daySpend(day){const d=data.month+'-'+String(day).padStart(2,'0');return txns().filter(t=>t.date===d&&t.category!=='Transfer').reduce((s,t)=>s+Number(t.amount),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const {days,today}=monthDates(),elapsed=Math.max(0,Math.min(days,today.getMonth()+1===Number(data.month.slice(5))&&today.getFullYear()===Number(data.month.slice(0,4))?today.getDate()-1:today>monthDates().start?days:0));
+ const spend=totalSpend(),budget=data.target*days,remaining=budget-spend,doneDays=Math.max(1,Math.min(days,elapsed)),dailyAvg=elapsed?spend/elapsed:0;
+ const countBal=data.accounts.filter(a=>a.count).reduce((s,a)=>s+accountBalance(a),0);
+ document.getElementById('eyebrow').textContent=new Date(data.month+'-01T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ const page=document.querySelector('.nav button.active')?.dataset.page||'overview';
+ const titles={overview:['Overview','A clear picture of your month.'],transactions:['Transactions','Every counted expense and transfer.'],accounts:['Accounts','Opening balances, spending and what remains.'],other:['Other spends','Separate expenses kept outside the main totals.'],recurring:['Recurring','Regular expenses, ready when they are due.'],settings:['Settings','Set your month, target and data preferences.']};
+ document.getElementById('pageTitle').textContent=titles[page][0];document.getElementById('pageSub').textContent=titles[page][1];
+ ['overview','transactions','accounts','other','recurring','settings'].forEach(p=>document.getElementById(p+'Page').classList.toggle('hidden',p!==page));
+ document.getElementById('quickAdd').classList.toggle('hidden',page==='settings'||page==='other'||page==='recurring');
+ document.getElementById('stats').innerHTML=[
+ ['BALANCE REMAINING',money(countBal),'Across accounts marked “Yes”'],
+ ['TOTAL SPEND',money(spend),'Of '+money(budget)+' monthly target'],
+ ['BUDGET USED',budget?Math.round(spend/budget*100)+'%':'—',money(remaining)+' against monthly budget'],
+ ["TODAY'S SPEND",money(daySpend(today.getDate())),'Daily target: '+money(data.target)]
+ ].map((x,i)=>`<div class="card"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div><div class="stat-foot">${x[2]}</div>${i===2?`<div class="progress"><span style="width:${Math.min(100,budget?spend/budget*100:0)}%"></span></div>`:''}</div>`).join('');
+ document.getElementById('dailyCaption').textContent='Daily target '+money(data.target)+' · '+days+' days in month';
+ let max=Math.max(data.target,...Array.from({length:days},(_,i)=>daySpend(i+1)),1);
+ document.getElementById('dailyBars').innerHTML=Array.from({length:days},(_,i)=>{let d=i+1,v=daySpend(d);return `<div class="barrow"><span>${d} ${new Date(data.month+'-'+String(d).padStart(2,'0')+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'})}</span><div class="bar"><span style="width:${Math.min(100,v/max*100)}%;background:${v>data.target?'#d88a25':'#64a99f'}"></span></div><b class="right">${v?money(v):'—'}</b></div>`}).join('');
+ const cats=['Necessary','Mid','Indulgence'];document.getElementById('categoryBreakdown').innerHTML=cats.map(c=>{let v=categoryTotal(c);return `<div class="rowline"><span><span class="pill ${c.toLowerCase()}">${c}</span></span><b>${money(v)}</b></div>`}).join('');
+ document.getElementById('categoryTotal').textContent=money(spend);
+ document.getElementById('accountSummary').innerHTML=data.accounts.map(a=>`<div class="rowline"><span>${esc(a.name)} ${a.count?'':'<span class="muted">· excluded</span>'}</span><b>${money(accountBalance(a))}</b></div>`).join('');
+ document.getElementById('monthSummary').innerHTML=[
+ ['Month start',dateStr(data.month+'-01')],['Days in month',days],['Days elapsed',elapsed],['Average daily spend',money(dailyAvg)],['Revised daily target',money(Math.max(0,remaining)/Math.max(1,days-elapsed))],['Other spends (excluded)',money(data.other.filter(t=>inMonth(t)).reduce((s,t)=>s+Number(t.amount),0))]
+ ].map(([k,v])=>`<div class="rowline"><span class="muted">${k}</span><b>${v}</b></div>`).join('');
+ renderTransactions();renderAccounts();renderOther();renderRecurring();populateAccounts();
+ document.getElementById('settingMonth').value=data.month;document.getElementById('settingTarget').value=data.target;
+}
+function renderTransactions(){let q=(document.getElementById('txnSearch')?.value||'').toLowerCase(),cat=document.getElementById('txnCategory')?.value||'',mo=document.getElementById('txnMonth')?.value||data.month;
+ let list=data.transactions.filter(t=>t.date?.startsWith(mo)&&(!cat||t.category===cat)&&(!q||(t.narration+' '+t.account).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('txnRows').innerHTML=list.map(t=>`<tr><td>${dateStr(t.date)}</td><td><b>${esc(t.narration)}</b></td><td>${esc(t.account)}</td><td><span class="pill ${t.category.toLowerCase()}">${t.category}</span></td><td class="right"><b>${money(t.amount)}</b></td><td class="right"><button class="btn" onclick="editTxn('${t.id}')">Edit</button> <button class="btn danger" onclick="deleteTxn('${t.id}')">×</button></td></tr>`).join('');
+ document.getElementById('txnEmpty').classList.toggle('hidden',list.length>0);
+}
+function renderAccounts(){document.getElementById('accountRows').innerHTML=data.accounts.map((a,i)=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.label)}</td><td class="right">${money(a.opening)}</td><td class="right">${money(accountSpend(a))}</td><td class="right"><b>${money(accountBalance(a))}</b></td><td>${a.count?'Yes':'No'}</td><td class="right"><button class="btn" onclick="editAccount(${i})">Edit</button></td></tr>`).join('')}
+function renderOther(){document.getElementById('otherRows').innerHTML=data.other.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${dateStr(t.date)}</td><td><b>${esc(t.narration)}</b></td><td>${esc(t.account)}</td><td class="right"><b>${money(t.amount)}</b></td><td class="right"><button class="btn danger" onclick="deleteOther('${t.id}')">×</button></td></tr>`).join('');document.getElementById('otherEmpty').classList.toggle('hidden',data.other.length>0)}
+function renderRecurring(){const list=data.recurring||[];document.getElementById('recurringRows').innerHTML=list.map(r=>`<tr><td><b>${esc(r.narration)}</b><br><span class="muted">${esc(r.account)} · ${esc(r.category)}</span></td><td>${r.frequency}</td><td>${dateStr(r.nextDate)}</td><td class="right"><b>${money(r.amount)}</b></td><td><span class="pill">${r.active?'Active':'Paused'}</span></td><td class="right"><button class="btn" onclick="toggleRecurring('${r.id}')">${r.active?'Pause':'Resume'}</button> <button class="btn danger" onclick="deleteRecurring('${r.id}')">×</button></td></tr>`).join('');document.getElementById('recurringEmpty').classList.toggle('hidden',list.length>0)}
+function toggleRecurring(id){let r=data.recurring.find(x=>x.id===id);if(r){r.active=!r.active;save()}}
+function deleteRecurring(id){if(confirm('Delete this recurring rule? Existing transactions will remain.')){data.recurring=data.recurring.filter(x=>x.id!==id);save()}}
+function addDueRecurring(){let today=new Date().toISOString().slice(0,10);(data.recurring||[]).forEach(r=>{if(!r.active)return;let guard=0;while(r.nextDate<=today&&(!r.endDate||r.nextDate<=r.endDate)&&guard++<120){let exists=data.transactions.some(t=>t.recurringId===r.id&&t.date===r.nextDate);if(!exists)data.transactions.push({id:crypto.randomUUID(),date:r.nextDate,narration:r.narration,amount:Number(r.amount),account:r.account,category:r.category,recurringId:r.id});r.nextDate=advanceDate(r.nextDate,r.frequency)}});save()}
+function advanceDate(s,f){let d=new Date(s+'T12:00:00');if(f==='weekly')d.setDate(d.getDate()+7);else if(f==='yearly')d.setFullYear(d.getFullYear()+1);else{let day=d.getDate(),m=d.getMonth()+1,y=d.getFullYear();d=new Date(y,m,Math.min(day,new Date(y,m+1,0).getDate()),12)}return d.toISOString().slice(0,10)}
+function suggestCategory(narration){let n=narration.trim().toLowerCase();if(!n)return null;let exact=data.transactions.filter(t=>t.category!=='Transfer'&&t.narration.toLowerCase()===n);if(exact.length)return exact[exact.length-1].category;let words=n.split(/[^a-z0-9]+/).filter(x=>x.length>2);let scores={Necessary:0,Mid:0,Indulgence:0};data.transactions.filter(t=>t.category!=='Transfer').forEach(t=>{let old=t.narration.toLowerCase(),overlap=words.filter(w=>old.includes(w)).length;if(overlap)scores[t.category]+=overlap/(words.length||1)});let best=Object.entries(scores).sort((a,b)=>b[1]-a[1])[0];return best&&best[1]>=0.5?best[0]:null}
+function populateAccounts(){let opts=data.accounts.map(a=>`<option value="${esc(a.label)}">${esc(a.name)} · ${esc(a.label)}</option>`).join('');['fAccount','oAccount','rAccount'].forEach(id=>document.getElementById(id).innerHTML=opts)}
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'))}
+function editTxn(id){let t=data.transactions.find(x=>x.id===id);if(!t)return;editingTxn=id;document.getElementById('modalTitle').textContent='Edit transaction';fDate.value=t.date;fAmount.value=t.amount;fNarration.value=t.narration;fAccount.value=t.account;fCategory.value=t.category;openModal('txnModal')}
+function deleteTxn(id){if(confirm('Delete this transaction?')){data.transactions=data.transactions.filter(t=>t.id!==id);save()}}
+function deleteOther(id){if(confirm('Delete this other spend?')){data.other=data.other.filter(t=>t.id!==id);save()}}
+function editAccount(i){let a=data.accounts[i];aIndex.value=i;aName.value=a.name;aLabel.value=a.label;aOpening.value=a.opening;aCount.value=String(a.count);openModal('accountModal')}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.getElementById('quickAdd').onclick=()=>{editingTxn=null;txnForm.reset();fDate.value=new Date().toISOString().slice(0,10);fCategory.value='Necessary';modalTitle.textContent='Add transaction';openModal('txnModal')};
+document.getElementById('fNarration').addEventListener('input',()=>{let s=suggestCategory(fNarration.value);if(s){fCategory.value=s;document.getElementById('fCategory').title='Suggested from your previous entries';}});
+document.getElementById('addRecurring').onclick=()=>{recurringForm.reset();rNextDate.value=new Date().toISOString().slice(0,10);openModal('recurringModal')};
+document.getElementById('rNarration').addEventListener('input',()=>{let s=suggestCategory(rNarration.value);if(s)rCategory.value=s});
+document.getElementById('recurringForm').onsubmit=e=>{e.preventDefault();data.recurring.push({id:crypto.randomUUID(),narration:rNarration.value.trim(),amount:Number(rAmount.value),account:rAccount.value,category:rCategory.value,frequency:rFrequency.value,nextDate:rNextDate.value,endDate:rEndDate.value||null,active:true});closeModals();save()};
+document.getElementById('txnForm').onsubmit=e=>{e.preventDefault();let t={id:editingTxn||crypto.randomUUID(),date:fDate.value,narration:fNarration.value.trim(),amount:Number(fAmount.value),account:fAccount.value,category:fCategory.value};if(editingTxn){data.transactions=data.transactions.map(x=>x.id===editingTxn?t:x)}else data.transactions.push(t);closeModals();save()};
+document.getElementById('addOther').onclick=()=>{otherForm.reset();oDate.value=new Date().toISOString().slice(0,10);openModal('otherModal')};
+document.getElementById('otherForm').onsubmit=e=>{e.preventDefault();data.other.push({id:crypto.randomUUID(),date:oDate.value,narration:oNarration.value.trim(),amount:Number(oAmount.value),account:oAccount.value});closeModals();save()};
+document.getElementById('accountForm').onsubmit=e=>{e.preventDefault();let i=Number(aIndex.value),old=data.accounts[i],label=aLabel.value.trim();if(data.accounts.some((a,j)=>j!==i&&a.label===label)){alert('That paid-from label is already in use.');return}data.accounts[i]={name:aName.value.trim(),label,opening:Number(aOpening.value),count:aCount.value==='true'};data.transactions.forEach(t=>{if(t.account===old.label)t.account=label});data.other.forEach(t=>{if(t.account===old.label)t.account=label});closeModals();save()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+['txnSearch','txnCategory','txnMonth'].forEach(id=>document.getElementById(id).addEventListener('input',renderTransactions));
+document.getElementById('txnMonth').value=data.month;
+document.getElementById('saveSettings').onclick=()=>{data.month=settingMonth.value;data.target=Math.max(0,Number(settingTarget.value));document.getElementById('txnMonth').value=data.month;save();alert('Settings saved.')};
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='expense-tracker-backup-'+data.month+'.json';a.click();URL.revokeObjectURL(a.href)}
+['exportBtn','exportBtn2'].forEach(id=>document.getElementById(id).onclick=exportData);
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let v=JSON.parse(await f.text());if(!Array.isArray(v.accounts)||!Array.isArray(v.transactions))throw Error();data={...structuredClone(defaults),...v};save();alert('Backup imported.')}catch(err){alert('That file does not look like an expense tracker backup.')}e.target.value=''};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('This permanently clears the data saved in this browser. Export a backup first if you need one. Continue?')){data=structuredClone(defaults);save()}};
+addDueRecurring();
+render();
+</script>
+</body></html>
